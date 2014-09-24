@@ -16,6 +16,7 @@ IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_load "{{filepath}}" ["./", "{{
 IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_give {{goalIndex}} (Range [Interval (Pn (Just (mkAbsolute  "{{filepath}}")) {{startCharIndex}} {{startRow}} {{startColumn}})(Pn (Just (mkAbsolute "{{filepath}}")) {{endCharIndex}} {{endRow}} {{endColumn}})]) "{{content}}" )
 ```
 * **filepath**: path of the file
+* **goalIndex**: index of the goal
 * **startCharIndex**: character index of the starting position
 * **startRow**: row of the starting position
 * **startColumn**: column of the starting position
@@ -23,6 +24,39 @@ IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_give {{goalIndex}} (Range [Int
 * **endRow**: row of the ending position
 * **endColumn**: column of the ending position
 * **content**: contents you wanna give
+
+### goal type
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect ( Cmd_goal_type Simplified {{goalIndex}} noRange "" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+
+### context
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect ( Cmd_context Simplified {{goalIndex}} noRange "" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+
+### goal type and context
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect ( Cmd_goal_type_context Simplified {{goalIndex}} noRange "" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+
+### goal type and inferred type
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect ( Cmd_goal_type_context_infer Simplified {{goalIndex}} noRange "{{content}}" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+* **content**: content you wanna infer
 
 ## Output
 
