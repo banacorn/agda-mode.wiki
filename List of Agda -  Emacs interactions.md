@@ -1,8 +1,4 @@
-An agda-mode interaction is composed of an **Haskell ADT input** and an **Emacs Lisp output**
-
-
-
-List of Agda - Emacs interactions
+# List of Agda - Emacs interactions
 
 ## Input
 
