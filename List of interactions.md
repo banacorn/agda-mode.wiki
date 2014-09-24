@@ -25,6 +25,51 @@ IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_give {{goalIndex}} (Range [Int
 * **endColumn**: column of the ending position
 * **content**: contents you wanna give
 
+### refine
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_refine_or_intro False {{goalIndex}} (Range [Interval (Pn (Just (mkAbsolute  "{{filepath}}")) {{startCharIndex}} {{startRow}} {{startColumn}})(Pn (Just (mkAbsolute "{{filepath}}")) {{endCharIndex}} {{endRow}} {{endColumn}})]) "{{content}}" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+* **startCharIndex**: character index of the starting position
+* **startRow**: row of the starting position
+* **startColumn**: column of the starting position
+* **endCharIndex**: character index of the ending position
+* **endRow**: row of the ending position
+* **endColumn**: column of the ending position
+* **content**: contents you wanna refine
+
+### auto
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_auto {{goalIndex}} (Range [Interval (Pn (Just (mkAbsolute  "{{filepath}}")) {{startCharIndex}} {{startRow}} {{startColumn}})(Pn (Just (mkAbsolute "{{filepath}}")) {{endCharIndex}} {{endRow}} {{endColumn}})]) "{{content}}" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+* **startCharIndex**: character index of the starting position
+* **startRow**: row of the starting position
+* **startColumn**: column of the starting position
+* **endCharIndex**: character index of the ending position
+* **endRow**: row of the ending position
+* **endColumn**: column of the ending position
+* **content**: contents currently in the goal
+
+### case
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_make_case {{goalIndex}} (Range [Interval (Pn (Just (mkAbsolute  "{{filepath}}")) {{startCharIndex}} {{startRow}} {{startColumn}})(Pn (Just (mkAbsolute "{{filepath}}")) {{endCharIndex}} {{endRow}} {{endColumn}})]) "{{content}}" )
+```
+* **filepath**: path of the file
+* **goalIndex**: index of the goal
+* **startCharIndex**: character index of the starting position
+* **startRow**: row of the starting position
+* **startColumn**: column of the starting position
+* **endCharIndex**: character index of the ending position
+* **endRow**: row of the ending position
+* **endColumn**: column of the ending position
+* **content**: terms you wanna split
+
 ### goal type
 
 ```haskell
