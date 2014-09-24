@@ -7,8 +7,22 @@
 ```haskell
 IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_load "{{filepath}}" ["./", "{{includeDir}}"])
 ```
-* **filepath**: path of the file.
+* **filepath**: path of the file
 * **includeDir**: path of included directories
+
+### give
+
+```haskell
+IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_give {{goalIndex}} (Range [Interval (Pn (Just (mkAbsolute  "{{filepath}}")) {{startCharIndex}} {{startRow}} {{startColumn}})(Pn (Just (mkAbsolute "{{filepath}}")) {{endCharIndex}} {{endRow}} {{endColumn}})]) "{{content}}" )
+```
+* **filepath**: path of the file
+* **startCharIndex**: character index of the starting position
+* **startRow**: row of the starting position
+* **startColumn**: column of the starting position
+* **endCharIndex**: character index of the ending position
+* **endRow**: row of the ending position
+* **endColumn**: column of the ending position
+* **content**: contents you wanna give
 
 ## Output
 
