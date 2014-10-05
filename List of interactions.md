@@ -5,7 +5,7 @@
 ### load
 
 ```haskell
-IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_load "{{filepath}}" ["./", "{{includeDir}}"])
+IOTCM "{{filepath}}" NonInteractive Indirect (Cmd_load "{{filepath}}" [".", "{{includeDir}}"])
 ```
 * **filepath**: path of the file
 * **includeDir**: path of included directories
