@@ -77,7 +77,7 @@ examples of most usage:
 noRange
 ```
 
-### List of examples (of almost all commands)
+### List of examples (of all commands)
 
 #### load
 ```haskell
@@ -107,6 +107,11 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_show_module_contents_toplevel
 ### show module contents (goal-specific)
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_show_module_contents Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+```
+
+### search (?)
+```haskell
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_search_about_toplevel Simeplified "some expression")
 ```
 
 ### solve all constraints
