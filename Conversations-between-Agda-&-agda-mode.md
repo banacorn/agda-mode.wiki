@@ -88,14 +88,6 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load "/some/path/to
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_compile MAlonzo "/some/path/to/file.agda" [".", "/some/path/to/lib.agda"])
 ```
-  | Cmd_show_module_contents_toplevel
-                        B.Rewrite
-                        String
-  | Cmd_search_about_toplevel B.Rewrite String
-  | Cmd_solveAll
-  | Cmd_infer_toplevel  B.Rewrite  -- Normalise the type?
-                        String
-
 
 ### show constraints
 ```haskell
