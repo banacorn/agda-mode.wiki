@@ -111,7 +111,7 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_show_module_content
 
 ### search (?)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_search_about_toplevel Simeplified "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_search_about_toplevel Simplified "some expression")
 ```
 
 ### solve all constraints
