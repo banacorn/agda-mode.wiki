@@ -4,7 +4,7 @@ Agda speaks **Emacs Lisp** to agda-mode, while agda-mode speaks **Haskell** to A
 
 ## From agda-mode to Agda
 
-This is what a message to Agda looks like:
+This is what a typical message to Agda looks like:
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect ( Cmd_load_highlighting_info "/some/path/to/file.agda" )
 ```
@@ -37,6 +37,8 @@ data HighlightingMethod
 
 #### Interaction: [source](https://github.com/agda/agda/blob/6e9290fc119965b6503cb506ee57d5db1c1c8e0d/src/full/Agda/Interaction/InteractionTop.hs#L291)
 
+This is where commands are defined, for examples, see the section below.
+
 ```haskell
 data Interaction
   = Cmd_load            FilePath [String]         
@@ -68,6 +70,7 @@ data Position = Pn
   , posLine :: Int     -- Line number, counting from 1.
   , posCol  :: Int     -- Column number, counting from 1.
   }
+noRange = Range Seq.empty
 ```
 
 examples of most usage:
@@ -75,7 +78,11 @@ examples of most usage:
 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)])
 ```
 
-### List of examples (of all commands)
+```
+noRange
+```
+
+### List of examples (of all agda-mode commands)
 
 #### load
 ```haskell
@@ -107,7 +114,7 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_show_module_contents_toplevel
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_show_module_contents Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
 ```
 
-### search (?)
+### search 
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_search_about_toplevel Simplified "some expression")
 ```
@@ -229,7 +236,7 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_why_in_scope 0 (Ran
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect Cmd_show_version
 ```
 
-## From `agda`
+## From Agda to agda-mode
 
 Most of the outputs from Agda look like this:
 
@@ -245,7 +252,7 @@ Most of the outputs from Agda look like this:
 ((last . 1) . (agda2-goals-action '(0)))
 ```
 
-And there're some stuffs we might be interested in.
+Here are something we might be interested in.
 
 * `agda2-status-action`: most of them are just empty strings, not so insightful.
 * `agda2-info-action`: the texts you would see on the panel, **it's for human**.
