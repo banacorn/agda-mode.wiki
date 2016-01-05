@@ -1,15 +1,17 @@
 # Conversations between Agda & agda-mode
 
-## To `agda`
+Agda speaks **Emacs Lisp** to agda-mode, while agda-mode speaks **Haskell** to Agda.
 
-This is what a message to `agda` looks like:
+## From agda-mode to Agda
+
+This is what a message to Agda looks like:
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect ( Cmd_load_highlighting_info "/some/path/to/file.agda" )
 ```
 
-It's basically just a value of some datatype in Haskell, which could be best described with  datatype declarations (for exact definitions, visit the source as attached)
+It's basically just a value of some datatype in Haskell, which can be best described with datatype declarations (simplified here, for exact definitions, visit the link to the source)
 
-#### IOTCM: [source](https://github.com/agda/agda/blob/0716021c904186ca806a34fe110ae0fca4a3dd70/src/full/Agda/Interaction/InteractionTop.hs#L411)
+#### IOTCM: [source](https://github.com/agda/agda/blob/6e9290fc119965b6503cb506ee57d5db1c1c8e0d/src/full/Agda/Interaction/InteractionTop.hs#L413)
 ```haskell
 data = IOTCM
         FilePath
@@ -18,36 +20,33 @@ data = IOTCM
         Interaction
 ```
 
-#### HighlightingLevel: [source](https://github.com/agda/agda/blob/e392d2250b4d534ad27d9f4cac980b47a40d0d0d/src/full/Agda/TypeChecking/Monad/Base.hs#L1555)
+#### HighlightingLevel: [source](https://github.com/agda/agda/blob/6e9290fc119965b6503cb506ee57d5db1c1c8e0d/src/full/Agda/TypeChecking/Monad/Base.hs#L1640)
 ```haskell
 data HighlightingLevel
-  = None            -- ?
-  | NonInteractive  -- ?
-  | Interactive     -- ?
+  = None           
+  | NonInteractive 
+  | Interactive    
 ```
 
-#### HighlightingMethod: [source](https://github.com/agda/agda/blob/e392d2250b4d534ad27d9f4cac980b47a40d0d0d/src/full/Agda/TypeChecking/Monad/Base.hs#L1566)
+#### HighlightingMethod: [source](https://github.com/agda/agda/blob/6e9290fc119965b6503cb506ee57d5db1c1c8e0d/src/full/Agda/TypeChecking/Monad/Base.hs#L1651)
 ```haskell
 data HighlightingMethod
   = Direct    -- via stdout
-  | Indirect  -- via file system
+  | Indirect  -- both via files and via stdout
 ```
 
-#### Interaction: [source](https://github.com/agda/agda/blob/0716021c904186ca806a34fe110ae0fca4a3dd70/src/full/Agda/Interaction/InteractionTop.hs#L287)
+#### Interaction: [source](https://github.com/agda/agda/blob/6e9290fc119965b6503cb506ee57d5db1c1c8e0d/src/full/Agda/Interaction/InteractionTop.hs#L291)
 
 ```haskell
 data Interaction
-  = Cmd_load            FilePath [FilePath]
-  | Cmd_constraints
-  | Cmd_infer_toplevel  Rewrite Expression
-  | Cmd_give            GoalIndex Range Expression
+  = Cmd_load            FilePath [String]         
+  | Cmd_constraints          
+  | Cmd_infer_toplevel  Rewrite String
+  | Cmd_give            InteractionId range String
   ...
-
- type GoalIndex = Int
- type Expression = String
 ```
 
-#### Rewrite: [source](https://github.com/agda/agda/blob/0716021c904186ca806a34fe110ae0fca4a3dd70/src/full/Agda/Interaction/BasicOps.hs#L212)
+#### Rewrite: [source](https://github.com/agda/agda/blob/4ba49a9be09635dbb1ef99ddc605ace005576116/src/full/Agda/Interaction/BasicOps.hs#L212)
 ```haskell
 data Rewrite = AsIs         -- ?
              | Instantiated -- no normalization
@@ -58,23 +57,22 @@ data Rewrite = AsIs         -- ?
 
 #### Range: [source](https://github.com/agda/agda/blob/master/src/full/Agda/Syntax/Position.hs#L157)
 ```haskell
-data Range = Range [Interval] | noRange
-data Interval = Interval Position Position
+data Range = Range (Seq Interval)
+data Interval = Interval 
+  { iStart :: Position
+  , iEnd   :: Position
+  }
 data Position = Pn
-  { srcFile :: some shit
-  , posPos  :: Int -- character index, counting from 1.
-  , posLine :: Int -- line number, counting from 1.
-  , posCol  :: Int -- column number, counting from 1.
+  { srcFile :: SrcFile -- some shit
+  , posPos  :: Int     -- Position, counting from 1.
+  , posLine :: Int     -- Line number, counting from 1.
+  , posCol  :: Int     -- Column number, counting from 1.
   }
 ```
 
 examples of most usage:
 ```
 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)])
-```
-
-```
-noRange
 ```
 
 ### List of examples (of all commands)
