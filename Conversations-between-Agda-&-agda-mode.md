@@ -85,8 +85,15 @@ noRange
 ### List of examples (of all agda-mode commands)
 
 #### load
+
+Before Agda 2.5.0, supply paths of libs
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load "/some/path/to/file.agda" [".", "/some/path/to/lib.agda"])
+```
+
+After Agda 2.5.0, leave it empty
+```haskell
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load "/some/path/to/file.agda" [])
 ```
 
 ### compile
