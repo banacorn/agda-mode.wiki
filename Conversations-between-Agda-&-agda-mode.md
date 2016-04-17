@@ -73,25 +73,43 @@ data Position = Pn
 noRange = Range Seq.empty
 ```
 
-examples of most usage:
+##### Example of usage of Range: 
+
+**Prior to Agda 2.5.1**
+
 ```
 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)])
 ```
+
+or 
 
 ```
 noRange
 ```
 
+**Following Agda 2.5.1**
+
+```
+(intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)])
+```
+
+or 
+
+```
+noRange
+```
+
+
 ### List of examples (of all agda-mode commands)
 
 #### load
 
-Before Agda 2.5.0, supply paths of libs
+Prior to Agda 2.5.0, supply paths of libs
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load "/some/path/to/file.agda" [".", "/some/path/to/lib.agda"])
 ```
 
-After Agda 2.5.0, leave it empty
+Following Agda 2.5.0, leave it empty
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load "/some/path/to/file.agda" [])
 ```
@@ -118,7 +136,7 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_show_module_contents_toplevel
 
 ### show module contents (goal-specific)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_show_module_contents Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_show_module_contents Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### search 
@@ -138,7 +156,7 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_infer_toplevel Simplified "so
 
 ### infer (goal-specific)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_infer Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_infer Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### compute normal form (global)
@@ -148,7 +166,7 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel False "some 
 
 ### compute normal form (goal-specific)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_compute False 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_compute False 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 
@@ -159,7 +177,7 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_load_highlighting_i
 
 ### highlight
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_highlight 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_highlight 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### show implicit arguments
@@ -174,57 +192,57 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect ToggleImplicitArgs
 
 ### give
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_give 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_give 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### refine
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_refine 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_refine 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### intro
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_intro False 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_intro False 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### refine or intro
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_refine_or_intro False 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_refine_or_intro False 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### auto
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_auto 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_auto 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### context
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_context Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_context Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### helper function (huh ?)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_helper_function Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_helper_function Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### goal type
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### goal type & context
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type_context Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type_context Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### goal type & context infer
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type_context_infer Simplified 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_goal_type_context_infer Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### case
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_make_case 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_make_case 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### why in scope (global)
@@ -235,7 +253,7 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_why_in_scope_toplevel "some e
 
 ### why in scope (goal-specific)
 ```haskell
-IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_why_in_scope 0 (Range [Interval (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 50 7 7) (Pn (Just (mkAbsolute "/some/path/to/file.agda")) 52 7 9)]) "some expression")
+IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_why_in_scope 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
 ### show version
