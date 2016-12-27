@@ -56,6 +56,15 @@ data Rewrite = AsIs         -- ?
              | Simplified   -- something in between
              | Normalised   -- full normalization
 ```
+#### ComputeMode: [source](https://github.com/agda/agda/blob/b68ad1ab3d91872eb3f8c3b368dbaf6b65d272a0/src/full/Agda/Interaction/BasicOps.hs#L278)
+
+```haskell
+data ComputeMode = DefaultCompute  
+             | IgnoreAbstract   
+             | UseShowInstance    -- does not exist prior to 2.6.0
+```
+
+Thanks @ruhatch for discovering this.
 
 #### Range: [source](https://github.com/agda/agda/blob/master/src/full/Agda/Syntax/Position.hs#L157)
 ```haskell
@@ -160,8 +169,16 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_infer Simplified 0 
 ```
 
 ### compute normal form (global)
+
+Prior to Agda 2.6.0, use `False` for `DefaultCompute` and `True` for `IgnoreAbstract`
+
 ```haskell
 IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel False "some expression")
+```
+Following Agda 2.6.0, use `ComputeMode`
+
+```haskell
+IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel DefaultCompute "some expression")
 ```
 
 ### compute normal form (goal-specific)
