@@ -61,7 +61,7 @@ data Rewrite = AsIs         -- ?
 ```haskell
 data ComputeMode = DefaultCompute  
              | IgnoreAbstract   
-             | UseShowInstance    -- does not exist prior to 2.6.0
+             | UseShowInstance    -- does not exist prior to 2.5.2
 ```
 
 Thanks @ruhatch for discovering this.
@@ -170,12 +170,12 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_infer Simplified 0 
 
 ### compute normal form (global)
 
-Prior to Agda 2.6.0, use `False` for `DefaultCompute` and `True` for `IgnoreAbstract`
+Prior to Agda 2.5.2, use `False` for `DefaultCompute` and `True` for `IgnoreAbstract`
 
 ```haskell
 IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel False "some expression")
 ```
-Following Agda 2.6.0, supply a value of `ComputeMode`
+Following Agda 2.5.2, supply a value of `ComputeMode`
 
 ```haskell
 IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel DefaultCompute "some expression")
@@ -183,12 +183,12 @@ IOTCM "/some/path/to/file.agda" None Indirect (Cmd_compute_toplevel DefaultCompu
 
 ### compute normal form (goal-specific)
 
-Prior to Agda 2.6.0, use `False` for `DefaultCompute` and `True` for `IgnoreAbstract`
+Prior to Agda 2.5.2, use `False` for `DefaultCompute` and `True` for `IgnoreAbstract`
 
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_compute False 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
-Following Agda 2.6.0, supply a value of `ComputeMode`
+Following Agda 2.5.2, supply a value of `ComputeMode`
 
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_compute DefaultCompute 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
