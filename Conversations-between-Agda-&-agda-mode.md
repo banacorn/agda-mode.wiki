@@ -50,10 +50,10 @@ data Interaction
 
 #### Rewrite: [source](https://github.com/agda/agda/blob/4ba49a9be09635dbb1ef99ddc605ace005576116/src/full/Agda/Interaction/BasicOps.hs#L212)
 ```haskell
-data Rewrite = AsIs         -- ?
-             | Instantiated -- no normalization
-             | HeadNormal   -- ?
-             | Simplified   -- something in between
+data Rewrite = AsIs         -- identity
+             | Instantiated -- no normalization (instantiates solved meta variables)
+             | HeadNormal   -- head normal form: computes until the term starts with a constructor
+             | Simplified   -- "full" normalization which only unfolds definition if that leads to further reductions
              | Normalised   -- full normalization
 ```
 #### ComputeMode: [source](https://github.com/agda/agda/blob/b68ad1ab3d91872eb3f8c3b368dbaf6b65d272a0/src/full/Agda/Interaction/BasicOps.hs#L278)
@@ -244,7 +244,7 @@ IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_auto 0 (intervalsTo
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_context Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
 
-### helper function (huh ?)
+### helper function (goal-specific: given a name and a telescope of explicit arguments, returns the type of the helper with that name)
 ```haskell
 IOTCM "/some/path/to/file.agda" NonInteractive Indirect (Cmd_helper_function Simplified 0 (intervalsToRange (Just (mkAbsolute "/some/path/to/file.agda")) [Interval (Pn () 50 7 7) (Pn () 52 7 9)]) "some expression")
 ```
